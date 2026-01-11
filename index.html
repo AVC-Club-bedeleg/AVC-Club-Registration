@@ -1,0 +1,2362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVC Club - Student Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Color Palette */
+            --primary-dark: #1a237e;
+            --primary-blue: #283593;
+            --accent-blue: #3949ab;
+            --light-blue: #e8eaf6;
+            --light-gray: #f5f5f5;
+            --medium-gray: #e0e0e0;
+            --dark-gray: #424242;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+            --info: #2196f3;
+            
+            /* Shadows */
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+            --shadow-lg: 0 8px 16px rgba(0,0,0,0.2);
+            
+            /* Border Radius */
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 15px;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Slab', serif;
+            font-weight: 600;
+            color: var(--primary-dark);
+            line-height: 1.3;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: var(--space-sm);
+            position: relative;
+            padding-bottom: var(--space-sm);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-blue));
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            margin-bottom: var(--space-xl);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-blue));
+            color: white;
+            padding: var(--space-md) 0;
+            box-shadow: var(--shadow-md);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logo-container {
+            text-align: center;
+        }
+
+        .club-name {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: var(--space-xs);
+        }
+
+        .slogan {
+            font-style: italic;
+            font-size: 1rem;
+            opacity: 0.9;
+            color: var(--light-blue);
+        }
+
+        .school-info {
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .school-info i {
+            margin-right: var(--space-xs);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            padding: var(--space-xl) 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-blue), var(--accent-blue));
+        }
+
+        .logo-3d-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: var(--space-xl);
+            perspective: 1000px;
+        }
+
+        .logo-3d {
+            width: 200px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotate3d 20s infinite linear;
+            cursor: pointer;
+            transform-origin: center;
+        }
+
+        .logo-side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            backface-visibility: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+        }
+
+        .logo-side.front {
+            background: linear-gradient(135deg, var(--primary-blue), #3f51b5);
+            transform: translateZ(100px);
+        }
+
+        .logo-side.back {
+            background: linear-gradient(135deg, var(--accent-blue), #5c6bc0);
+            transform: rotateY(180deg) translateZ(100px);
+        }
+
+        @keyframes rotate3d {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+
+        .logo-3d:hover {
+            animation-play-state: paused;
+        }
+
+        .welcome-message {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: var(--space-lg);
+            background: white;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .welcome-message h2 {
+            color: var(--primary-dark);
+            margin-bottom: var(--space-md);
+            font-size: 1.8rem;
+        }
+
+        .welcome-message p {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* ===== INTRODUCTION ===== */
+        .introduction {
+            padding: var(--space-xl) 0;
+            background: white;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-xl);
+        }
+
+        .mission-card {
+            background: var(--light-gray);
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mission-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: var(--space-md);
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mission-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: var(--space-sm);
+            font-size: 1.3rem;
+        }
+
+        .mission-card p {
+            color: var(--dark-gray);
+            font-size: 0.95rem;
+        }
+
+        /* ===== DEPARTMENTS ===== */
+        .departments {
+            padding: var(--space-xl) 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .dept-radio-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+        }
+
+        .dept-radio-card {
+            background: white;
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--medium-gray);
+            text-align: center;
+        }
+
+        .dept-radio-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent-blue);
+            box-shadow: var(--shadow-md);
+        }
+
+        .dept-radio-card.selected {
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
+            box-shadow: var(--shadow-md);
+        }
+
+        .dept-radio-card input[type="radio"] {
+            display: none;
+        }
+
+        .dept-radio-icon {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: var(--space-sm);
+        }
+
+        .dept-radio-card h4 {
+            margin-bottom: var(--space-xs);
+            font-size: 1.1rem;
+        }
+
+        .dept-radio-card .dept-desc-short {
+            color: var(--dark-gray);
+            font-size: 0.9rem;
+        }
+
+        .dept-details-container {
+            background: white;
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-top: var(--space-lg);
+        }
+
+        .dept-detail-card {
+            display: none;
+        }
+
+        .dept-detail-card.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dept-detail-header {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+            padding-bottom: var(--space-sm);
+            border-bottom: 2px solid var(--light-blue);
+        }
+
+        .dept-detail-icon {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+        }
+
+        .dept-detail-header h3 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        .dept-detail-content {
+            color: var(--dark-gray);
+            line-height: 1.7;
+        }
+
+        .dept-detail-content p {
+            margin-bottom: var(--space-sm);
+        }
+
+        .dept-detail-content strong {
+            color: var(--primary-dark);
+        }
+        /* ===== REGISTRATION FORM ===== */
+        .registration-form {
+            padding: var(--space-xl) 0;
+            background: white;
+        }
+
+        .form-section {
+            background: var(--light-gray);
+            padding: var(--space-lg);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--space-lg);
+            border-left: 5px solid var(--primary-blue);
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .form-section-title {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+        }
+
+        .form-section-title i {
+            color: var(--accent-blue);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .form-group {
+            margin-bottom: var(--space-md);
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+            margin-bottom: var(--space-xs);
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        .form-group label i {
+            color: var(--accent-blue);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid var(--medium-gray);
+            border-radius: var(--radius-sm);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(57, 73, 171, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .char-counter {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--dark-gray);
+            margin-top: 5px;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: var(--dark-gray);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        .error-message {
+            color: var(--danger);
+            font-size: 0.85rem;
+            margin-top: 5px;
+            min-height: 20px;
+            display: none;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: var(--danger);
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .radio-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-md);
+        }
+
+        .radio-option {
+            background: white;
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid var(--medium-gray);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+        }
+
+        .radio-option:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        .radio-option.selected {
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+
+        .radio-option input[type="radio"] {
+            margin-top: 3px;
+        }
+
+        .radio-content h4 {
+            margin: 0 0 5px 0;
+            font-size: 1rem;
+        }
+
+        .radio-content p {
+            margin: 0;
+            color: var(--dark-gray);
+            font-size: 0.85rem;
+        }
+
+        /* ===== FORM ACTIONS ===== */
+        .form-actions {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+            flex-wrap: wrap;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-blue));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            min-width: 220px;
+            justify-content: center;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .submit-btn.loading {
+            opacity: 0.8;
+            cursor: not-allowed;
+        }
+
+        .btn-loading {
+            display: none;
+        }
+
+        .submit-btn.loading .btn-text {
+            display: none;
+        }
+
+        .submit-btn.loading .btn-loading {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .admin-btn {
+            background: var(--dark-gray);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .admin-btn:hover {
+            background: #616161;
+            transform: translateY(-2px);
+        }
+
+        /* ===== MODALS ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: var(--space-md);
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-icon {
+            font-size: 4rem;
+            text-align: center;
+            margin-bottom: var(--space-md);
+        }
+
+        .modal-icon.success {
+            color: var(--success);
+        }
+
+        .modal-content h2 {
+            text-align: center;
+            margin-bottom: var(--space-md);
+        }
+
+        .modal-content p {
+            text-align: center;
+            color: var(--dark-gray);
+            margin-bottom: var(--space-lg);
+            padding: 0 var(--space-md);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: var(--space-md);
+            padding: var(--space-md);
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn.primary {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .modal-btn.primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .modal-btn.secondary {
+            background: var(--light-gray);
+            color: var(--dark-gray);
+        }
+
+        .modal-btn.secondary:hover {
+            background: var(--medium-gray);
+        }
+
+        /* ===== ADMIN PANEL ===== */
+        .admin-panel {
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--space-lg);
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--dark-gray);
+            cursor: pointer;
+            line-height: 1;
+            padding: 0;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            background: var(--light-gray);
+            color: var(--danger);
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-md);
+            padding: var(--space-lg);
+        }
+
+        .stat-card {
+            background: var(--light-gray);
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .stat-card i {
+            font-size: 2rem;
+            color: var(--primary-blue);
+        }
+
+        .stat-content h3 {
+            font-size: 0.9rem;
+            color: var(--dark-gray);
+            margin: 0 0 5px 0;
+        }
+
+        .stat-content p {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin: 0;
+        }
+
+        .admin-controls {
+            display: flex;
+            gap: var(--space-md);
+            padding: 0 var(--space-lg) var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 10px 20px;
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .action-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.danger {
+            background: var(--danger);
+        }
+
+        .action-btn.danger:hover {
+            background: #d32f2f;
+        }
+
+        .registrations-table-container {
+            padding: var(--space-lg);
+            border-top: 1px solid var(--medium-gray);
+        }
+
+        .registrations-table-container h3 {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .registrations-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: var(--space-md);
+        }
+
+        .registrations-table th {
+            background: var(--primary-dark);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .registrations-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--medium-gray);
+        }
+
+        .registrations-table tr:hover {
+            background: var(--light-blue);
+        }
+
+        .view-btn {
+            padding: 6px 12px;
+            background: var(--info);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+
+        .view-btn:hover {
+            background: #1976d2;
+        }
+
+        .no-data {
+            text-align: center;
+            color: var(--dark-gray);
+            padding: var(--space-xl);
+            font-style: italic;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--primary-dark);
+            color: white;
+            padding: var(--space-xl) 0;
+            margin-top: var(--space-xl);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+        }
+
+        .footer-logo h3 {
+            color: white;
+            margin-bottom: var(--space-xs);
+        }
+
+        .footer-logo .slogan {
+            color: var(--light-blue);
+        }
+
+        .footer-info p {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-xs);
+            opacity: 0.9;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: var(--space-md);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin-bottom: var(--space-xs);
+            opacity: 0.8;
+        }
+
+        .storage-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-xs);
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 var(--space-sm);
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .mission-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Tablet Styles */
+            .club-name {
+                font-size: 1.5rem;
+            }
+            
+            .logo-3d {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .logo-side {
+                font-size: 3rem;
+            }
+            
+            .welcome-message h2 {
+                font-size: 1.5rem;
+            }
+            
+            .mission-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dept-radio-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .radio-group {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .submit-btn, .admin-btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            /* Mobile Styles */
+            .container {
+                padding: 0 var(--space-xs);
+            }
+            
+            .header-content {
+                text-align: center;
+            }
+            
+            .club-name {
+                font-size: 1.3rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .logo-3d {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .logo-side {
+                font-size: 2.5rem;
+            }
+            
+            .welcome-message {
+                padding: var(--space-md);
+            }
+            
+            .form-section {
+                padding: var(--space-md);
+            }
+            
+            .modal-content {
+                padding: var(--space-md);
+            }
+            
+            .modal-actions {
+                flex-direction: column;
+            }
+            
+            .admin-controls {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* ===== UTILITY CLASSES ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        .visible {
+            display: block !important;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--light-gray);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-blue);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-container">
+                    <h1 class="club-name">AVC – Academically Validated Community</h1>
+                    <p class="slogan">"For students, by students."</p>
+                </div>
+                <div class="school-info">
+                    <p class="school"><i class="fas fa-school"></i> Bedele Ifa Boru Special Boarding Secondary School, Bedele</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3D Rotating Logo Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="logo-3d-container">
+                <div class="logo-3d" id="rotatingLogo">
+                    <div class="logo-side front">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-side back">
+                        <span>AVC</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="welcome-message">
+                <h2>Welcome to AVC – Academically Validated Community</h2>
+                <p>A student-led academic community dedicated to excellence, innovation, leadership, and shared success. Join us to grow, learn, and contribute beyond the classroom.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Club Introduction -->
+    <section class="introduction">
+        <div class="container">
+            <h2 class="section-title">Our Mission & Vision</h2>
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Academic Excellence</h3>
+                    <p>Striving for the highest standards in academic achievement and intellectual growth.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3>Peer Support</h3>
+                    <p>Building a collaborative community where students learn from and support each other.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Research & Innovation</h3>
+                    <p>Fostering creativity and problem-solving through research and innovative thinking.</p>
+                </div>
+                <div class="mission-card">
+                    <div class="mission-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Leadership Development</h3>
+                    <p>Nurturing future leaders who can make positive changes in society.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="departments">
+        <div class="container">
+            <h2 class="section-title">Our Departments</h2>
+            <p class="section-subtitle">Choose the department that matches your interests and skills</p>
+            
+            <div class="dept-radio-container" id="deptRadioContainer">
+                <!-- Radio buttons will be populated by JavaScript -->
+            </div>
+
+            <div class="dept-details-container" id="deptDetails">
+                <!-- Department details will be shown here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Form -->
+    <section class="registration-form">
+        <div class="container">
+            <h2 class="section-title">Student Registration Form</h2>
+            <p class="section-subtitle">Fill in your details to join AVC Club</p>
+            
+            <form id="registrationForm">
+                <!-- Section A: Personal Information -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-user-circle"></i>
+                        Section A: Personal Information
+                    </h3>
+                    
+                    <div class="form-grid">
+                        <!-- Full Name -->
+                        <div class="form-group">
+                            <label for="fullName">
+                                <i class="fas fa-signature"></i>
+                                Full Name *
+                            </label>
+                            <input type="text" id="fullName" name="fullName" required 
+                                   placeholder="Enter your full name">
+                            <div class="error-message" id="nameError"></div>
+                        </div>
+                        
+                        <!-- Gender -->
+                        <div class="form-group">
+                            <label for="gender">
+                                <i class="fas fa-venus-mars"></i>
+                                Gender *
+                            </label>
+                            <select id="gender" name="gender" required>
+                                <option value="">Select Gender</option>
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <div class="error-message" id="genderError"></div>
+                        </div>
+                        
+                        <!-- Age -->
+                        <div class="form-group">
+                            <label for="age">
+                                <i class="fas fa-birthday-cake"></i>
+                                Age *
+                            </label>
+                            <input type="number" id="age" name="age" min="12" max="25" required 
+                                   placeholder="Between 12-25">
+                            <div class="error-message" id="ageError"></div>
+                        </div>
+                        
+                        <!-- Grade -->
+                        <div class="form-group">
+                            <label for="grade">
+                                <i class="fas fa-graduation-cap"></i>
+                                Grade/Class *
+                            </label>
+                            <input type="text" id="grade" name="grade" required 
+                                   placeholder="e.g., Grade 10">
+                            <div class="error-message" id="gradeError"></div>
+                        </div>
+                        
+                        <!-- Section -->
+                        <div class="form-group">
+                            <label for="section">
+                                <i class="fas fa-chalkboard"></i>
+                                Section *
+                            </label>
+                            <input type="text" id="section" name="section" required 
+                                   placeholder="e.g., Section A">
+                            <div class="error-message" id="sectionError"></div>
+                        </div>
+                        
+                        <!-- Student ID -->
+                        <div class="form-group">
+                            <label for="studentId">
+                                <i class="fas fa-id-card"></i>
+                                Student ID *
+                            </label>
+                            <input type="text" id="studentId" name="studentId" required 
+                                   placeholder="Your school ID number">
+                            <div class="error-message" id="idError"></div>
+                        </div>
+                        
+                        <!-- Phone Number -->
+                        <div class="form-group">
+                            <label for="phone">
+                                <i class="fas fa-phone"></i>
+                                Phone Number *
+                            </label>
+                            <input type="tel" id="phone" name="phone" required 
+                                   placeholder="09XXXXXXXX" pattern="^09[0-9]{8}$">
+                            <div class="error-message" id="phoneError"></div>
+                        </div>
+                        
+                        <!-- Email -->
+                        <div class="form-group">
+                            <label for="email">
+                                <i class="fas fa-envelope"></i>
+                                Email (Optional)
+                            </label>
+                            <input type="email" id="email" name="email" 
+                                   placeholder="your.email@example.com">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section B: Motivation -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-lightbulb"></i>
+                        Section B: Motivation
+                    </h3>
+                    <div class="form-group full-width">
+                        <label for="motivation">What inspired you to join AVC Club? *</label>
+                        <textarea id="motivation" name="motivation" rows="5" required 
+                                  placeholder="Tell us what motivates you to join AVC Club. Minimum 50 characters."></textarea>
+                        <div class="char-counter">
+                            <span id="charCount">0</span> / 500 characters
+                        </div>
+                        <div class="error-message" id="motivationError"></div>
+                    </div>
+                </div>
+
+                <!-- Section C: Department Selection -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-building"></i>
+                        Section C: Department Selection
+                    </h3>
+                    <div class="radio-group" id="departmentSelection">
+                        <!-- Radio buttons will be populated by JavaScript -->
+                    </div>
+                    <div class="error-message" id="deptError"></div>
+                </div>
+
+                <!-- Section D: Specific Interests -->
+                <div class="form-section">
+                    <h3 class="form-section-title">
+                        <i class="fas fa-star"></i>
+                        Section D: Specific Interests
+                    </h3>
+                    <div class="form-group full-width">
+                        <label for="interests">
+                            List your specific interests or skills (comma separated)
+                        </label>
+                        <input type="text" id="interests" name="interests" 
+                               placeholder="e.g., Robotics, Programming, Commentator, Poetry, Embedded Systems, Writing, Teaching">
+                        <div class="hint">Separate different interests with commas</div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="btn-text">Submit Registration</span>
+                        <span class="btn-loading" id="btnLoading">
+                            <i class="fas fa-spinner fa-spin"></i> Processing...
+                        </span>
+                    </button>
+                    
+                    <button type="button" class="admin-btn" id="adminToggleBtn">
+                        <i class="fas fa-eye"></i>
+                        <span>View Submissions</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-icon success">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h2>Registration Successful!</h2>
+            <p>Thank you for registering. Your application will be reviewed based on AVC qualification criteria.</p>
+            <div class="modal-actions">
+                <button class="modal-btn primary" id="modalOkBtn">OK</button>
+                <button class="modal-btn secondary" id="modalNewBtn">Register Another</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content admin-panel">
+            <div class="modal-header">
+                <h2>
+                    <i class="fas fa-users-cog"></i>
+                    AVC Club Admin Panel
+                </h2>
+                <button class="close-btn" id="closeAdminBtn">&times;</button>
+            </div>
+            
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <div class="stat-content">
+                        <h3>Total Registrations</h3>
+                        <p id="totalRegistrations">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-chart-pie"></i>
+                    <div class="stat-content">
+                        <h3>Departments</h3>
+                        <p id="deptStats">Loading...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="admin-controls">
+                <button class="action-btn" id="exportCsvBtn">
+                    <i class="fas fa-file-csv"></i> Export CSV
+                </button>
+                <button class="action-btn danger" id="clearDataBtn">
+                    <i class="fas fa-trash"></i> Clear All Data
+                </button>
+            </div>
+            
+            <div class="registrations-table-container">
+                <h3>
+                    <i class="fas fa-list"></i>
+                    Student Registrations
+                </h3>
+                <div class="table-responsive">
+                    <table class="registrations-table" id="registrationsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Grade</th>
+                                <th>Department</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="registrationsTableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                <p class="no-data" id="noDataMessage">No registrations yet. Students can register using the form above.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>AVC Club</h3>
+                    <p class="slogan">"For students, by students."</p>
+                </div>
+                <div class="footer-info">
+                    <p><i class="fas fa-map-marker-alt"></i> Bedele Ifa Boru Special Boarding Secondary School, Bedele</p>
+                    <p><i class="fas fa-clock"></i> All data is stored locally in your browser</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 AVC – Academically Validated Community. All rights reserved.</p>
+                <p class="storage-info">
+                    <i class="fas fa-database"></i>
+                    Data stored in browser's localStorage
+                </p>
+            </div>
+        </div>
+    </footer>
+        <script>
+        // AVC Club Registration System - LocalStorage Version (Single File)
+        // ================================================================
+
+        // Storage Keys
+        const STORAGE_KEY = 'avc_student_registrations';
+        const ADMIN_PASSWORD = 'avc2024'; // Simple password for admin access
+
+        // Application State
+        let registrations = [];
+        let currentDepartment = null;
+
+        // Department Data
+        const departments = {
+            research: {
+                id: 'research',
+                name: 'Research Department',
+                icon: 'fas fa-flask',
+                shortDesc: 'For innovation, programming & robotics',
+                mainRole: 'Identifies academic challenges, supports research, and develops innovative learning strategies.',
+                additional: 'Students also work on general human problems, discovering new ideas in programming, embedded systems, robotics, etc.',
+                color: '#4caf50'
+            },
+            tutor: {
+                id: 'tutor',
+                name: 'Tutor & Mentor Department',
+                icon: 'fas fa-chalkboard-teacher',
+                shortDesc: 'For teaching, mentoring & leadership',
+                mainRole: 'Tutoring, mentorship, SAT support, study skills guidance.',
+                additional: 'For students talented in teaching, awareness giving, leadership.',
+                color: '#2196f3'
+            },
+            program: {
+                id: 'program',
+                name: 'Program & Presentation Department',
+                icon: 'fas fa-microphone',
+                shortDesc: 'For event hosting & stage activities',
+                mainRole: 'Organizes programs and events.',
+                additional: 'Calligraphy, poetry, commentators, event hosting, stage activities.',
+                color: '#ff9800'
+            },
+            protocol: {
+                id: 'protocol',
+                name: 'Protocol & Literature Department',
+                icon: 'fas fa-pen-fancy',
+                shortDesc: 'For writing, editing & documentation',
+                mainRole: 'Documentation, applications, feedback, ethical standards.',
+                additional: 'Students with writing and editing skills.',
+                color: '#9c27b0'
+            }
+        };
+
+        // DOM Elements
+        const elements = {
+            // Form elements
+            form: document.getElementById('registrationForm'),
+            submitBtn: document.getElementById('submitBtn'),
+            adminToggleBtn: document.getElementById('adminToggleBtn'),
+            
+            // Modals
+            successModal: document.getElementById('successModal'),
+            adminModal: document.getElementById('adminModal'),
+            
+            // Form fields
+            fullName: document.getElementById('fullName'),
+            gender: document.getElementById('gender'),
+            age: document.getElementById('age'),
+            grade: document.getElementById('grade'),
+            section: document.getElementById('section'),
+            studentId: document.getElementById('studentId'),
+            phone: document.getElementById('phone'),
+            email: document.getElementById('email'),
+            motivation: document.getElementById('motivation'),
+            interests: document.getElementById('interests'),
+            
+            // Department containers
+            deptRadioContainer: document.getElementById('deptRadioContainer'),
+            deptDetails: document.getElementById('deptDetails'),
+            departmentSelection: document.getElementById('departmentSelection'),
+            
+            // Character counter
+            charCount: document.getElementById('charCount'),
+            
+            // Admin panel elements
+            totalRegistrations: document.getElementById('totalRegistrations'),
+            deptStats: document.getElementById('deptStats'),
+            registrationsTableBody: document.getElementById('registrationsTableBody'),
+            noDataMessage: document.getElementById('noDataMessage'),
+            exportCsvBtn: document.getElementById('exportCsvBtn'),
+            clearDataBtn: document.getElementById('clearDataBtn'),
+            closeAdminBtn: document.getElementById('closeAdminBtn'),
+            modalOkBtn: document.getElementById('modalOkBtn'),
+            modalNewBtn: document.getElementById('modalNewBtn'),
+            btnLoading: document.getElementById('btnLoading')
+        };
+
+        // Initialize Application
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('AVC Club Registration System Initializing...');
+            
+            // Load existing registrations
+            loadRegistrations();
+            
+            // Initialize departments
+            initDepartments();
+            
+            // Initialize form
+            initForm();
+            
+            // Initialize event listeners
+            initEventListeners();
+            
+            // Initialize admin panel
+            initAdminPanel();
+            
+            console.log('Application initialized successfully');
+        });
+
+        // Load registrations from localStorage
+        function loadRegistrations() {
+            try {
+                const storedData = localStorage.getItem(STORAGE_KEY);
+                if (storedData) {
+                    registrations = JSON.parse(storedData);
+                    console.log(`Loaded ${registrations.length} registrations from localStorage`);
+                } else {
+                    registrations = [];
+                    console.log('No existing registrations found');
+                }
+            } catch (error) {
+                console.error('Error loading registrations:', error);
+                registrations = [];
+                // Clear corrupted data
+                localStorage.removeItem(STORAGE_KEY);
+            }
+        }
+
+        // Save registrations to localStorage
+        function saveRegistrations() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+                console.log(`Saved ${registrations.length} registrations to localStorage`);
+            } catch (error) {
+                console.error('Error saving registrations:', error);
+                alert('Error saving data. Please check storage space.');
+            }
+        }
+
+        // Initialize Department Display
+        function initDepartments() {
+            // Create department radio cards
+            Object.values(departments).forEach(dept => {
+                // Radio selection cards
+                const radioCard = document.createElement('div');
+                radioCard.className = 'dept-radio-card';
+                radioCard.dataset.deptId = dept.id;
+                
+                radioCard.innerHTML = `
+                    <div class="dept-radio-icon">
+                        <i class="${dept.icon}"></i>
+                    </div>
+                    <h4>${dept.name}</h4>
+                    <p class="dept-desc-short">${dept.shortDesc}</p>
+                `;
+                
+                radioCard.addEventListener('click', () => selectDepartment(dept.id));
+                elements.deptRadioContainer.appendChild(radioCard);
+                
+                // Form radio buttons
+                const radioOption = document.createElement('label');
+                radioOption.className = 'radio-option';
+                
+                radioOption.innerHTML = `
+                    <input type="radio" name="department" value="${dept.id}">
+                    <div class="radio-content">
+                        <h4>${dept.name}</h4>
+                        <p>${dept.shortDesc}</p>
+                    </div>
+                `;
+                
+                radioOption.addEventListener('click', () => selectDepartment(dept.id));
+                elements.departmentSelection.appendChild(radioOption);
+                
+                // Department detail cards
+                const detailCard = document.createElement('div');
+                detailCard.className = 'dept-detail-card';
+                detailCard.id = `deptDetail-${dept.id}`;
+                
+                detailCard.innerHTML = `
+                    <div class="dept-detail-header">
+                        <div class="dept-detail-icon">
+                            <i class="${dept.icon}"></i>
+                        </div>
+                        <h3>${dept.name}</h3>
+                    </div>
+                    <div class="dept-detail-content">
+                        <p><strong>Main Role:</strong> ${dept.mainRole}</p>
+                        <p><strong>Additional Activities:</strong> ${dept.additional}</p>
+                        <p style="margin-top: 1rem; font-style: italic; color: #666;">
+                            Ideal for students interested in: ${dept.shortDesc}
+                        </p>
+                    </div>
+                `;
+                
+                elements.deptDetails.appendChild(detailCard);
+            });
+            
+            // Select first department by default
+            selectDepartment('research');
+        }
+
+        // Select a department
+        function selectDepartment(deptId) {
+            const dept = departments[deptId];
+            if (!dept) return;
+            
+            // Update current department
+            currentDepartment = deptId;
+            
+            // Update radio cards
+            document.querySelectorAll('.dept-radio-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.querySelector(`.dept-radio-card[data-dept-id="${deptId}"]`).classList.add('selected');
+            
+            // Update form radio button
+            document.querySelector(`input[name="department"][value="${deptId}"]`).checked = true;
+            
+            // Update detail display
+            document.querySelectorAll('.dept-detail-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.getElementById(`deptDetail-${deptId}`).classList.add('active');
+            
+            // Update department selection styling
+            document.querySelectorAll('.radio-option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            const selectedOption = document.querySelector(`input[name="department"][value="${deptId}"]`).parentElement;
+            selectedOption.classList.add('selected');
+            
+            console.log(`Selected department: ${dept.name}`);
+        }
+
+        // Initialize Form
+        function initForm() {
+            // Character counter for motivation textarea
+            elements.motivation.addEventListener('input', function() {
+                const length = this.value.length;
+                elements.charCount.textContent = length;
+                
+                // Color coding
+                if (length < 50) {
+                    elements.charCount.style.color = '#f44336';
+                } else if (length < 100) {
+                    elements.charCount.style.color = '#ff9800';
+                } else {
+                    elements.charCount.style.color = '#4caf50';
+                }
+            });
+            
+            // Phone number formatting
+            elements.phone.addEventListener('input', function(e) {
+                let value = e.target.value.replace(/\D/g, '');
+                
+                // Ensure it starts with 09
+                if (value.length > 0 && !value.startsWith('09')) {
+                    value = '09' + value.replace(/^09/, '');
+                }
+                
+                // Limit to 10 digits
+                if (value.length > 10) {
+                    value = value.slice(0, 10);
+                }
+                
+                e.target.value = value;
+            });
+            
+            // Auto-save form data on changes
+            const formFields = elements.form.querySelectorAll('input, select, textarea');
+            formFields.forEach(field => {
+                field.addEventListener('change', saveFormData);
+                field.addEventListener('input', saveFormData);
+            });
+            
+            // Load saved form data
+            loadFormData();
+        }
+
+        // Save form data to localStorage
+        function saveFormData() {
+            const formData = {
+                fullName: elements.fullName.value,
+                gender: elements.gender.value,
+                age: elements.age.value,
+                grade: elements.grade.value,
+                section: elements.section.value,
+                studentId: elements.studentId.value,
+                phone: elements.phone.value,
+                email: elements.email.value,
+                motivation: elements.motivation.value,
+                department: document.querySelector('input[name="department"]:checked')?.value || '',
+                interests: elements.interests.value
+            };
+            
+            localStorage.setItem('avc_form_draft', JSON.stringify(formData));
+        }
+
+        // Load form data from localStorage
+        function loadFormData() {
+            try {
+                const savedData = localStorage.getItem('avc_form_draft');
+                if (savedData) {
+                    const formData = JSON.parse(savedData);
+                    
+                    elements.fullName.value = formData.fullName || '';
+                    elements.gender.value = formData.gender || '';
+                    elements.age.value = formData.age || '';
+                    elements.grade.value = formData.grade || '';
+                    elements.section.value = formData.section || '';
+                    elements.studentId.value = formData.studentId || '';
+                    elements.phone.value = formData.phone || '';
+                    elements.email.value = formData.email || '';
+                    elements.motivation.value = formData.motivation || '';
+                    elements.interests.value = formData.interests || '';
+                    
+                    if (formData.department) {
+                        selectDepartment(formData.department);
+                    }
+                    
+                    // Update character counter
+                    if (formData.motivation) {
+                        elements.motivation.dispatchEvent(new Event('input'));
+                    }
+                    
+                    console.log('Loaded saved form data');
+                }
+            } catch (error) {
+                console.error('Error loading form data:', error);
+            }
+        }
+
+        // Clear form data
+        function clearFormData() {
+            localStorage.removeItem('avc_form_draft');
+        }
+
+        // Initialize Event Listeners
+        function initEventListeners() {
+            // Form submission
+            elements.form.addEventListener('submit', handleFormSubmit);
+            
+            // Success modal buttons
+            elements.modalOkBtn.addEventListener('click', closeSuccessModal);
+            elements.modalNewBtn.addEventListener('click', handleNewRegistration);
+            
+            // Admin panel buttons
+            elements.adminToggleBtn.addEventListener('click', toggleAdminPanel);
+            elements.closeAdminBtn.addEventListener('click', closeAdminPanel);
+            elements.exportCsvBtn.addEventListener('click', exportToCSV);
+            elements.clearDataBtn.addEventListener('click', confirmClearData);
+            
+            // Close modals when clicking outside
+            [elements.successModal, elements.adminModal].forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === this) {
+                        this.classList.remove('active');
+                    }
+                });
+            });
+            
+            // 3D Logo interaction
+            const rotatingLogo = document.getElementById('rotatingLogo');
+            if (rotatingLogo) {
+                rotatingLogo.addEventListener('mouseenter', () => {
+                    rotatingLogo.style.animationPlayState = 'paused';
+                });
+                
+                rotatingLogo.addEventListener('mouseleave', () => {
+                    rotatingLogo.style.animationPlayState = 'running';
+                });
+                
+                // Touch support for mobile
+                rotatingLogo.addEventListener('touchstart', () => {
+                    rotatingLogo.style.animationPlayState = 'paused';
+                    setTimeout(() => {
+                        rotatingLogo.style.animationPlayState = 'running';
+                    }, 2000);
+                });
+            }
+            
+            // Form field validation
+            setupFieldValidation();
+        }
+
+        // Setup field validation
+        function setupFieldValidation() {
+            const requiredFields = [
+                { element: elements.fullName, errorId: 'nameError', validate: validateName },
+                { element: elements.gender, errorId: 'genderError', validate: validateRequired },
+                { element: elements.age, errorId: 'ageError', validate: validateAge },
+                { element: elements.grade, errorId: 'gradeError', validate: validateRequired },
+                { element: elements.section, errorId: 'sectionError', validate: validateRequired },
+                { element: elements.studentId, errorId: 'idError', validate: validateStudentId },
+                { element: elements.phone, errorId: 'phoneError', validate: validatePhone },
+                { element: elements.motivation, errorId: 'motivationError', validate: validateMotivation }
+            ];
+            
+            requiredFields.forEach(field => {
+                field.element.addEventListener('blur', () => validateField(field));
+                field.element.addEventListener('input', () => clearError(field.errorId));
+            });
+        }
+
+        // Validate individual field
+        function validateField(field) {
+            const isValid = field.validate(field.element.value);
+            const errorElement = document.getElementById(field.errorId);
+            
+            if (!isValid.valid) {
+                field.element.classList.add('error');
+                errorElement.textContent = isValid.message;
+                errorElement.style.display = 'block';
+                return false;
+            } else {
+                field.element.classList.remove('error');
+                errorElement.style.display = 'none';
+                return true;
+            }
+        }
+
+        // Clear error message
+        function clearError(errorId) {
+            const errorElement = document.getElementById(errorId);
+            errorElement.style.display = 'none';
+            errorElement.previousElementSibling?.classList?.remove('error');
+        }
+
+// Validation functions
+        function validateName(name) {
+            if (!name.trim()) return { valid: false, message: 'Full name is required' };
+            if (name.length < 3) return { valid: false, message: 'Name must be at least 3 characters' };
+            return { valid: true };
+        }
+
+        function validateRequired(value) {
+            if (!value.trim()) return { valid: false, message: 'This field is required' };
+            return { valid: true };
+        }
+
+        function validateAge(age) {
+            const numAge = parseInt(age);
+            if (!age) return { valid: false, message: 'Age is required' };
+            if (isNaN(numAge)) return { valid: false, message: 'Age must be a number' };
+            if (numAge < 12 || numAge > 25) return { valid: false, message: 'Age must be between 12 and 25' };
+            return { valid: true };
+        }
+
+        function validateStudentId(id) {
+            if (!id.trim()) return { valid: false, message: 'Student ID is required' };
+            if (id.length < 3) return { valid: false, message: 'Student ID is too short' };
+            
+            // Check for duplicate ID
+            const isDuplicate = registrations.some(reg => reg.studentId === id);
+            if (isDuplicate) return { valid: false, message: 'This Student ID is already registered' };
+            
+            return { valid: true };
+        }
+
+        function validatePhone(phone) {
+            if (!phone.trim()) return { valid: false, message: 'Phone number is required' };
+            const phoneRegex = /^09[0-9]{8}$/;
+            if (!phoneRegex.test(phone)) return { valid: false, message: 'Enter a valid Ethiopian phone number (09XXXXXXXX)' };
+            return { valid: true };
+        }
+
+        function validateMotivation(motivation) {
+            if (!motivation.trim()) return { valid: false, message: 'Motivation is required' };
+            if (motivation.length < 50) return { valid: false, message: 'Motivation must be at least 50 characters' };
+            if (motivation.length > 500) return { valid: false, message: 'Motivation cannot exceed 500 characters' };
+            return { valid: true };
+        }
+
+        // Validate entire form
+        function validateForm() {
+            let isValid = true;
+            
+            // Validate required fields
+            const requiredFields = [
+                { element: elements.fullName, errorId: 'nameError', validate: validateName },
+                { element: elements.gender, errorId: 'genderError', validate: validateRequired },
+                { element: elements.age, errorId: 'ageError', validate: validateAge },
+                { element: elements.grade, errorId: 'gradeError', validate: validateRequired },
+                { element: elements.section, errorId: 'sectionError', validate: validateRequired },
+                { element: elements.studentId, errorId: 'idError', validate: validateStudentId },
+                { element: elements.phone, errorId: 'phoneError', validate: validatePhone },
+                { element: elements.motivation, errorId: 'motivationError', validate: validateMotivation }
+            ];
+            
+            requiredFields.forEach(field => {
+                if (!validateField(field)) {
+                    isValid = false;
+                    // Scroll to first error
+                    if (isValid === false) {
+                        field.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        field.element.focus();
+                    }
+                }
+            });
+            
+            // Validate department selection
+            const selectedDept = document.querySelector('input[name="department"]:checked');
+            if (!selectedDept) {
+                document.getElementById('deptError').textContent = 'Please select a department';
+                document.getElementById('deptError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('deptError').style.display = 'none';
+            }
+            
+            return isValid;
+        }
+
+        // Handle Form Submission
+        async function handleFormSubmit(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                return;
+            }
+            
+            // Show loading state
+            setLoadingState(true);
+            
+            // Simulate API call delay
+            await new Promise(resolve => setTimeout(resolve, 1000));
+            
+            try {
+                // Get form data
+                const formData = getFormData();
+                
+                // Add registration
+                addRegistration(formData);
+                
+                // Show success message
+                showSuccessModal();
+                
+                // Clear form data
+                clearFormData();
+                elements.form.reset();
+                
+                // Reset character counter
+                elements.charCount.textContent = '0';
+                elements.charCount.style.color = '#666';
+                
+                // Reset to first department
+                selectDepartment('research');
+                
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                alert('An error occurred. Please try again.');
+            } finally {
+                setLoadingState(false);
+            }
+        }
+
+        // Get form data as object
+        function getFormData() {
+            const selectedDept = document.querySelector('input[name="department"]:checked');
+            
+            return {
+                id: Date.now(), // Unique ID based on timestamp
+                fullName: elements.fullName.value.trim(),
+                gender: elements.gender.value,
+                age: parseInt(elements.age.value),
+                grade: elements.grade.value.trim(),
+                section: elements.section.value.trim(),
+                studentId: elements.studentId.value.trim(),
+                phone: elements.phone.value.trim(),
+                email: elements.email.value.trim() || null,
+                motivation: elements.motivation.value.trim(),
+                department: selectedDept?.value || '',
+                interests: elements.interests.value.split(',').map(i => i.trim()).filter(i => i),
+                registrationDate: new Date().toISOString(),
+                status: 'pending'
+            };
+        }
+
+        // Add new registration
+        function addRegistration(data) {
+            // Add to registrations array
+            registrations.unshift(data); // Add at beginning
+            
+            // Save to localStorage
+            saveRegistrations();
+            
+            // Update admin panel if open
+            if (elements.adminModal.classList.contains('active')) {
+                updateAdminPanel();
+            }
+            
+            console.log(`Registration added for ${data.fullName} (ID: ${data.studentId})`);
+        }
+
+        // Set loading state
+        function setLoadingState(loading) {
+            if (loading) {
+                elements.submitBtn.classList.add('loading');
+                elements.submitBtn.disabled = true;
+                elements.btnLoading.style.display = 'flex';
+                document.querySelector('.btn-text').style.display = 'none';
+            } else {
+                elements.submitBtn.classList.remove('loading');
+                elements.submitBtn.disabled = false;
+                elements.btnLoading.style.display = 'none';
+                document.querySelector('.btn-text').style.display = 'inline';
+            }
+        }
+
+        // Show success modal
+        function showSuccessModal() {
+            elements.successModal.classList.add('active');
+        }
+
+        // Close success modal
+        function closeSuccessModal() {
+            elements.successModal.classList.remove('active');
+        }
+
+        // Handle new registration after success
+        function handleNewRegistration() {
+            closeSuccessModal();
+            elements.form.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize Admin Panel
+        function initAdminPanel() {
+            updateAdminPanel();
+        }
+
+        // Toggle Admin Panel
+        function toggleAdminPanel() {
+            const password = prompt('Enter admin password:');
+            if (password === ADMIN_PASSWORD) {
+                elements.adminModal.classList.add('active');
+                updateAdminPanel();
+            } else if (password !== null) {
+                alert('Incorrect password!');
+            }
+        }
+
+        // Close Admin Panel
+        function closeAdminPanel() {
+            elements.adminModal.classList.remove('active');
+        }
+
+        // Update Admin Panel
+        function updateAdminPanel() {
+            // Update statistics
+            elements.totalRegistrations.textContent = registrations.length;
+
+            // Calculate department statistics
+            const deptCounts = {};
+            Object.keys(departments).forEach(deptId => {
+                deptCounts[deptId] = 0;
+            });
+            
+            registrations.forEach(reg => {
+                if (reg.department && deptCounts[reg.department] !== undefined) {
+                    deptCounts[reg.department]++;
+                }
+            });
+            
+            // Format department stats
+            const deptStatsText = Object.entries(deptCounts)
+                .map(([deptId, count]) => `${departments[deptId]?.name.split(' ')[0]}: ${count}`)
+                .join(', ');
+            
+            elements.deptStats.textContent = deptStatsText;
+            
+            // Update registrations table
+            updateRegistrationsTable();
+        }
+
+        // Update Registrations Table
+        function updateRegistrationsTable() {
+            const tableBody = elements.registrationsTableBody;
+            tableBody.innerHTML = '';
+            
+            if (registrations.length === 0) {
+                elements.noDataMessage.style.display = 'block';
+                return;
+            }
+            
+            elements.noDataMessage.style.display = 'none';
+            
+            registrations.forEach((reg, index) => {
+                const row = document.createElement('tr');
+                
+                // Format date
+                const date = new Date(reg.registrationDate);
+                const formattedDate = date.toLocaleDateString('en-GB', {
+                    day: '2-digit',
+                    month: 'short',
+                    year: 'numeric'
+                });
+                
+                row.innerHTML = `
+                    <td>${reg.studentId}</td>
+                    <td>${reg.fullName}</td>
+                    <td>${reg.grade}</td>
+                    <td>${departments[reg.department]?.name || 'Not specified'}</td>
+                    <td>${formattedDate}</td>
+                    <td>
+                        <button class="view-btn" onclick="viewRegistrationDetails(${reg.id})">
+                            <i class="fas fa-eye"></i> View
+                        </button>
+                    </td>
+                `;
+                
+                tableBody.appendChild(row);
+            });
+        }
+
+        // View Registration Details
+        function viewRegistrationDetails(regId) {
+            const registration = registrations.find(reg => reg.id === regId);
+            if (!registration) {
+                alert('Registration not found!');
+                return;
+            }
+            
+            const dept = departments[registration.department];
+            
+            let details = `
+                <h3>Student Details</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px;">
+                    <div><strong>Full Name:</strong> ${registration.fullName}</div>
+                    <div><strong>Student ID:</strong> ${registration.studentId}</div>
+                    <div><strong>Gender:</strong> ${registration.gender}</div>
+                    <div><strong>Age:</strong> ${registration.age}</div>
+                    <div><strong>Grade/Section:</strong> ${registration.grade} / ${registration.section}</div>
+                    <div><strong>Phone:</strong> ${registration.phone}</div>
+                    ${registration.email ? `<div><strong>Email:</strong> ${registration.email}</div>` : ''}
+                    <div><strong>Department:</strong> ${dept?.name || 'Not specified'}</div>
+                    <div><strong>Interests:</strong> ${registration.interests?.join(', ') || 'None specified'}</div>
+                    <div><strong>Registration Date:</strong> ${new Date(registration.registrationDate).toLocaleString()}</div>
+                </div>
+                
+                <h3 style="margin-top: 20px;">Motivation</h3>
+                <div style="background: #f5f5f5; padding: 15px; border-radius: 8px; border-left: 4px solid var(--primary-blue);">
+                    ${registration.motivation.replace(/\n/g, '<br>')}
+                </div>
+            `;
+            
+            // Create modal for details
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 600px;">
+                    <div class="modal-header">
+                        <h3>Registration Details</h3>
+                        <button class="close-btn" onclick="this.closest('.modal').remove()">&times;</button>
+                    </div>
+                    <div style="padding: 20px; max-height: 500px; overflow-y: auto;">
+                        ${details}
+                    </div>
+                    <div style="padding: 15px; text-align: center; border-top: 1px solid #eee;">
+                        <button onclick="deleteRegistration(${regId})" style="background: #f44336; color: white; border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; margin: 5px;">
+                            <i class="fas fa-trash"></i> Delete Registration
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+        }
+
+        // Delete Registration
+        function deleteRegistration(regId) {
+            if (!confirm('Are you sure you want to delete this registration? This action cannot be undone.')) {
+                return;
+            }
+            
+            const index = registrations.findIndex(reg => reg.id === regId);
+            if (index !== -1) {
+                const studentName = registrations[index].fullName;
+                registrations.splice(index, 1);
+                saveRegistrations();
+                updateAdminPanel();
+                alert(`Registration for ${studentName} has been deleted.`);
+                
+                // Close the details modal
+                document.querySelector('.modal.active')?.remove();
+            }
+        }
+
+        // Export to CSV
+        function exportToCSV() {
+            if (registrations.length === 0) {
+                alert('No data to export!');
+                return;
+            }
+            
+            try {
+                // Create CSV header
+                const headers = [
+                    'Student ID',
+                    'Full Name',
+                    'Gender',
+                    'Age',
+                    'Grade',
+                    'Section',
+                    'Phone',
+                    'Email',
+                    'Department',
+                    'Interests',
+                    'Registration Date',
+                    'Motivation'
+                ];
+                
+                // Create CSV rows
+                const rows = registrations.map(reg => {
+                    const dept = departments[reg.department];
+                    return [
+                        `"${reg.studentId}"`,
+                        `"${reg.fullName}"`,
+                        `"${reg.gender}"`,
+                        reg.age,
+                        `"${reg.grade}"`,
+                        `"${reg.section}"`,
+                        `"${reg.phone}"`,
+                        `"${reg.email || ''}"`,
+                        `"${dept?.name || ''}"`,
+                        `"${reg.interests?.join(', ') || ''}"`,
+                        `"${new Date(reg.registrationDate).toLocaleString()}"`,
+                        `"${reg.motivation.replace(/"/g, '""')}"`
+                    ].join(',');
+                });
+                
+                // Combine header and rows
+                const csvContent = [headers.join(','), ...rows].join('\n');
+                
+                // Create download link
+                const blob = new Blob([csvContent], { type: 'text/csv' });
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `avc_registrations_${new Date().toISOString().split('T')[0]}.csv`;
+                
+                // Trigger download
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+                
+                console.log('CSV export completed');
+                
+            } catch (error) {
+                console.error('Error exporting CSV:', error);
+                alert('Error exporting data. Please try again.');
+            }
+        }
+
+        // Confirm Clear Data
+        function confirmClearData() {
+            if (registrations.length === 0) {
+                alert('No data to clear!');
+                return;
+            }
+            
+            const password = prompt('Enter admin password to clear all data:');
+            if (password !== ADMIN_PASSWORD) {
+                alert('Incorrect password!');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to delete ALL ${registrations.length} registrations? This action cannot be undone!`)) {
+                registrations = [];
+                saveRegistrations();
+                updateAdminPanel();
+                alert('All data has been cleared.');
+            }
+        }
+
+        // Make functions available globally
+        window.viewRegistrationDetails = viewRegistrationDetails;
+        window.deleteRegistration = deleteRegistration;
+
+        // Initialize on page load
+        console.log('AVC Club Registration System Ready!');
+    </script>
+</body>
+</html>
